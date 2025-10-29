@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Showcase</title>
+  <script src="index.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .portfolio-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .profile-section {
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .portfolio-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .portfolio-subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .portfolio-link {
+            display: inline-block;
+            padding: 15px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .portfolio-link:hover::before {
+            left: 100%;
+        }
+
+        .github-link {
+            background: linear-gradient(135deg, #24292e, #586069);
+            color: white;
+        }
+
+        .github-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(36, 41, 46, 0.3);
+        }
+
+        .deepseek-link {
+            background: linear-gradient(135deg, #10862a, #0d6b21);
+            color: white;
+        }
+
+        .deepseek-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 134, 42, 0.3);
+        }
+
+        .youtube-link {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+        }
+
+        .youtube-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.3);
+        }
+
+        .school-link {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .school-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+        }
+
+        .about-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .about-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Dialog Styles */
+        .dialog-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .dialog-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .dialog-content {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 500px;
+            max-height: 80%;
+            overflow: hidden;
+            transform: scale(0.8) translateY(50px);
+            transition: all 0.3s ease;
+        }
+
+        .dialog-overlay.active .dialog-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .dialog-header {
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+        }
+
+        .dialog-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .dialog-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .dialog-body {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .welcome-message {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .dialog-footer {
+            padding: 20px 30px;
+            border-top: 1px solid #eee;
+            text-align: center;
+        }
+
+        .close-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .close-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-card {
+                padding: 30px 20px;
+            }
+            
+            .portfolio-title {
+                font-size: 28px;
+            }
+            
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+  <link rel="stylesheet" href="index.css">
+ </head>
+ <body>
+  <main class="container">
+   <div class="portfolio-card">
+    <div class="profile-section">
+     <div class="profile-avatar" id="profileAvatar">
+      AS
+     </div>
+     <h1 class="portfolio-title" id="portfolioTitle">Abdu Salim</h1>
+     <p class="portfolio-subtitle" id="portfolioSubtitle">Developer &amp; Creative Professional</p>
+    </div>
+    <div class="links-grid"><a href="https://github.com/ABDUSALIMSUBAHIELBASHI?tab=repositories" target="_blank" rel="noopener noreferrer" class="portfolio-link github-link" id="githubLink"> <span id="githubText">GitHub Portfolio</span> </a> <a href="https://www.deepseek.com/" target="_blank" rel="noopener noreferrer" class="portfolio-link deepseek-link" id="deepseekLink"> <span id="deepseekText">AI Tools</span> </a> <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="portfolio-link youtube-link" id="youtubeLink"> <span id="youtubeText">Video Content</span> </a> <a href="https://www.w3schools.com/html/" target="_blank" rel="noopener noreferrer" class="portfolio-link school-link" id="schoolLink"> <span id="schoolText">Learning Resources</span> </a>
+    </div><button class="about-button" id="openAbout">Learn More About Me</button>
+   </div>
+  </main>
+  <div id="aboutDialog" class="dialog-overlay">
+   <div class="dialog-content">
+    <header class="dialog-header">
+     <div class="dialog-avatar" id="dialogAvatar">
+      AS
+     </div>
+     <h2 class="dialog-title" id="dialogTitle">Hello, I'm Abdu Salim</h2>
+    </header>
+    <div class="dialog-body">
+     <p class="welcome-message">Welcome to my portfolio! I'm passionate about technology, learning, and creating meaningful digital experiences. Explore my projects and feel free to connect with me through any of the links above.</p>
+     <div class="skills-list"><span class="skill-tag">Web Development</span> <span class="skill-tag">AI &amp; Technology</span> <span class="skill-tag">Creative Projects</span> <span class="skill-tag">Continuous Learning</span>
+     </div>
+    </div>
+    <footer class="dialog-footer"><button class="close-button" id="closeAbout">Close</button>
+    </footer>
+   </div>
+  </div>
+  <script>
+        // Default configuration
+        const defaultConfig = {
+            portfolio_title: "Abdu Salim",
+            portfolio_subtitle: "Developer & Creative Professional",
+            github_text: "GitHub Portfolio",
+            deepseek_text: "AI Tools",
+            youtube_text: "Video Content",
+            school_text: "Learning Resources"
+        };
+
+        // Initialize Elements SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange: async (config) => {
+                    const title = config.portfolio_title || defaultConfig.portfolio_title;
+                    const subtitle = config.portfolio_subtitle || defaultConfig.portfolio_subtitle;
+                    const githubText = config.github_text || defaultConfig.github_text;
+                    const deepseekText = config.deepseek_text || defaultConfig.deepseek_text;
+                    const youtubeText = config.youtube_text || defaultConfig.youtube_text;
+                    const schoolText = config.school_text || defaultConfig.school_text;
+
+                    // Update main portfolio content
+                    document.getElementById('portfolioTitle').textContent = title;
+                    document.getElementById('portfolioSubtitle').textContent = subtitle;
+                    document.getElementById('githubText').textContent = githubText;
+                    document.getElementById('deepseekText').textContent = deepseekText;
+                    document.getElementById('youtubeText').textContent = youtubeText;
+                    document.getElementById('schoolText').textContent = schoolText;
+
+                    // Update dialog content
+                    document.getElementById('dialogTitle').textContent = `Hello, I'm ${title}`;
+
+                    // Update avatars with initials
+                    const initials = title.split(' ')(name => name.charAt(0))(')(0, 2)();
+                    document.getElementById('profileAvatar').textContent = initials;
+                    document.getElementById('dialogAvatar').textContent = initials;
+                },
+                mapToCapabilities: () => ({
+                    recolorables: [],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["portfolio_title", config.portfolio_title || defaultConfig.portfolio_title],
+                    ["portfolio_subtitle", config.portfolio_subtitle || defaultConfig.portfolio_subtitle],
+                    ["github_text", config.github_text || defaultConfig.github_text],
+                    ["deepseek_text", config.deepseek_text || defaultConfig.deepseek_text],
+                    ["youtube_text", config.youtube_text || defaultConfig.youtube_text],
+                    ["school_text", config.school_text || defaultConfig.school_text]
+                ])
+            });
+        }
+
+        // Dialog functionality
+        const openButton = document.getElementById('openAbout');
+        const closeButton = document.getElementById('closeAbout');
+        const dialog = document.getElementById('aboutDialog');
+
+        openButton.addEventListener('click', () => {
+            dialog.classList.add('active');
+        });
+
+        closeButton.addEventListener('click', () => {
+            dialog.classList.remove('active');
+        });
+
+        // Close dialog when clicking outside
+        dialog.addEventListener('click', (e) => {
+            if (e.target === dialog) {
+                dialog.classList.remove('active');
+            }
+        });
+
+        // Close dialog with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && dialog.classList.contains('active')) {
+                dialog.classList.remove('active');
+            }
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9964215f226faa15',t:'MTc2MTc1NjE5MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
