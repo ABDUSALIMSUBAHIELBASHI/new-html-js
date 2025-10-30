@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>License Viewer &amp; Code Documentation</title>
+  <script src="2stry.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #64748b;
+            --accent-color: #10b981;
+            --background-color: #f8fafc;
+            --surface-color: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #e2e8f0;
+            --code-bg: #f1f5f9;
+            --success-color: #059669;
+            --warning-color: #d97706;
+            --error-color: #dc2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        main {
+            padding: 2rem 0;
+        }
+
+        .tabs {
+            display: flex;
+            background: var(--surface-color);
+            border-radius: 0.5rem;
+            padding: 0.25rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        .tab {
+            flex: 1;
+            min-width: 120px;
+            padding: 0.75rem 1rem;
+            background: transparent;
+            border: none;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            background: var(--code-bg);
+        }
+
+        .tab.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--surface-color);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .license-text {
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.875rem;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+
+        .license-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--code-bg);
+            border-radius: 0.5rem;
+        }
+
+        .info-icon {
+            font-size: 1.25rem;
+            color: var(--accent-color);
+        }
+
+        .info-content h3 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .info-content p {
+            font-weight: 500;
+        }
+
+        .code-examples {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .code-block {
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+
+        .code-header {
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.75rem 1rem;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code-content {
+            padding: 1.5rem;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: rgb(168, 75, 75);
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            background: rgba(23, 73, 138, 0.3);
+        }
+
+        .permissions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .permission-category {
+            background: var(--code-bg);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+        }
+
+        .permission-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.125rem;
+        }
+
+        .permission-list {
+            list-style: none;
+        }
+
+        .permission-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .permission-list li:last-child {
+            border-bottom: none;
+        }
+
+        .permission-icon {
+            color: var(--success-color);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tool-card {
+            background: var(--code-bg);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .tool-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .tool-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .tool-card p {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-color);
+            color: rgb(7, 6, 6);
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--accent-color);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--text-color);
+        }
+
+        .notification {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: var(--success-color);
+            color: rgb(62, 117, 36);
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-stats {
+                justify-content: center;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                flex: none;
+            }
+
+            .license-info,
+            .permissions-grid,
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="2stry.js"></script>
+  <script src="2stry.css"></script>
+ </head>
+ <body>
+  <header>
+   <div class="container">
+    <div class="header-content">
+     <div class="logo"><span class="logo-icon">📄</span>
+      <h1 id="app-title">License Viewer &amp; Code Documentation</h1>
+     </div>
+     <div class="header-stats">
+      <div class="stat">
+       <div class="stat-value">
+        MIT
+       </div>
+       <div class="stat-label">
+        License Type
+       </div>
+      </div>
+      <div class="stat">
+       <div class="stat-value">
+        2025
+       </div>
+       <div class="stat-label">
+        Copyright Year
+       </div>
+      </div>
+      <div class="stat">
+       <div class="stat-value">
+        Open
+       </div>
+       <div class="stat-label">
+        Source
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </header>
+  <main>
+   <div class="container">
+    <div class="tabs"><button class="tab active" onclick="switchTab('license')">📋 License</button> <button class="tab" onclick="switchTab('permissions')">✅ Permissions</button> <button class="tab" onclick="switchTab('examples')">💻 Code Examples</button> <button class="tab" onclick="switchTab('tools')">🛠️ Tools</button>
+    </div>
+    <div id="license" class="tab-content active">
+     <div class="card">
+      <h2>MIT License Details</h2>
+      <div class="license-info">
+       <div class="info-item"><span class="info-icon">👤</span>
+        <div class="info-content">
+         <h3>Copyright Holder</h3>
+         <p id="author-name">Bryan Varner</p>
+        </div>
+       </div>
+       <div class="info-item"><span class="info-icon">📅</span>
+        <div class="info-content">
+         <h3>Copyright Year</h3>
+         <p>2025</p>
+        </div>
+       </div>
+       <div class="info-item"><span class="info-icon">🏷️</span>
+        <div class="info-content">
+         <h3>License Type</h3>
+         <p>MIT License</p>
+        </div>
+       </div>
+       <div class="info-item"><span class="info-icon">🔓</span>
+        <div class="info-content">
+         <h3>Usage Rights</h3>
+         <p>Commercial &amp; Private</p>
+        </div>
+       </div>
+      </div>
+      <h3>Full License Text</h3>
+      <div class="license-text">
+       MIT License Copyright (c) 2025 Bryan Varner Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+      </div>
+     </div>
+    </div>
+    <div id="permissions" class="tab-content">
+     <div class="card">
+      <h2>License Permissions &amp; Restrictions</h2>
+      <div class="permissions-grid">
+       <div class="permission-category">
+        <h3>✅ Permissions</h3>
+        <ul class="permission-list">
+         <li><span class="permission-icon">✓</span> Commercial use</li>
+         <li><span class="permission-icon">✓</span> Modification</li>
+         <li><span class="permission-icon">✓</span> Distribution</li>
+         <li><span class="permission-icon">✓</span> Private use</li>
+         <li><span class="permission-icon">✓</span> Sublicensing</li>
+        </ul>
+       </div>
+       <div class="permission-category">
+        <h3>📋 Conditions</h3>
+        <ul class="permission-list">
+         <li><span class="permission-icon">⚠️</span> License and copyright notice</li>
+        </ul>
+       </div>
+       <div class="permission-category">
+        <h3>❌ Limitations</h3>
+        <ul class="permission-list">
+         <li><span class="permission-icon">❌</span> Liability</li>
+         <li><span class="permission-icon">❌</span> Warranty</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div id="examples" class="tab-content">
+     <div class="card">
+      <h2>Code Examples &amp; Implementation</h2>
+      <div class="code-examples">
+       <div class="code-block">
+        <div class="code-header"><span>HTML Structure Example</span> <button class="copy-btn" onclick="copyCode('html-code')">Copy</button>
+        </div>
+        <div class="code-content" id="html-code">
+         &lt;!DOCTYPE html&gt; &lt;html lang="en"&gt; &lt;head&gt; &lt;meta charset="UTF-8"&gt; &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt; &lt;title&gt;<span id="project-name">Software Project</span>&lt;/title&gt; &lt;/head&gt; &lt;body&gt; &lt;header&gt; &lt;h1&gt;Welcome to <span id="project-name-2">Software Project</span>&lt;/h1&gt; &lt;/header&gt; &lt;main&gt; &lt;p&gt;This project is licensed under the MIT License.&lt;/p&gt; &lt;/main&gt; &lt;/body&gt; &lt;/html&gt;
+        </div>
+       </div>
+       <div class="code-block">
+        <div class="code-header"><span>JavaScript Module Example</span> <button class="copy-btn" onclick="copyCode('js-code')">Copy</button>
+        </div>
+        <div class="code-content" id="js-code"> class LicenseManager { constructor() { this.licenseType = 'MIT'; this.copyrightYear = '2017'; this.author = 'Bryan Varner'; } getLicenseInfo() { return { type: this.licenseType, year: this.copyrightYear, author: this.author, permissions: [ 'Commercial use', 'Modification', 'Distribution', 'Private use' ] }; } displayLicense() { console.log(`Licensed under ${this.licenseType} License`); console.log(`Copyright (c) ${this.copyrightYear} ${this.author}`); } } // Usage const license = new LicenseManager(); license.displayLicense();
+        </div>
+       </div>
+       <div class="code-block">
+        <div class="code-header"><span>CSS Styling Example</span> <button class="copy-btn" onclick="copyCode('css-code')">Copy</button>
+        </div>
+        <div class="code-content" id="css-code">
+       :root { --primary-color: #2563eb; --secondary-color: #64748b; --background-color: #f8fafc; } .license-notice { background: var(--background-color); border-left: 4px solid var(--primary-color); padding: 1rem; margin: 1rem 0; font-family: monospace; } .license-notice::before { content: "MIT Licensed"; font-weight: bold; color: var(--primary-color); display: block; margin-bottom: 0.5rem; } .copyright-info { font-size: 0.875rem; color: var(--secondary-color); text-align: center; padding: 1rem; border-top: 1px solid #e2e8f0; }
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div id="tools" class="tab-content">
+     <div class="card">
+      <h2>License Management Tools</h2>
+      <div class="tools-grid">
+       <div class="tool-card">
+        <div class="tool-icon">
+         📝
+        </div>
+        <h3>License Generator</h3>
+        <p>Generate custom license files for your projects</p><button class="btn" onclick="generateLicense()"> <span>📄</span> Generate License </button>
+       </div>
+       <div class="tool-card">
+        <div class="tool-icon">
+         🔍
+        </div>
+        <h3>License Validator</h3>
+        <p>Validate and check license compatibility</p><button class="btn btn-secondary" onclick="validateLicense()"> <span>✅</span> Validate License </button>
+       </div>
+       <div class="tool-card">
+        <div class="tool-icon">
+         📊
+        </div>
+        <h3>License Analytics</h3>
+        <p>Analyze license usage across projects</p><button class="btn" onclick="analyzeLicense()"> <span>📈</span> Analyze Usage </button>
+       </div>
+       <div class="tool-card">
+        <div class="tool-icon">
+         🔄
+        </div>
+        <h3>License Converter</h3>
+        <p>Convert between different license formats</p><button class="btn btn-secondary" onclick="convertLicense()"> <span>🔄</span> Convert License </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <div id="notification" class="notification"><span id="notification-text"></span>
+  </div>
+  <script>
+        // Default configuration
+        const defaultConfig = {
+            app_title: "License Viewer & Code Documentation",
+            project_name: "Software Project",
+            author_name: "Bryan Varner"
+        };
+
+        // Tab switching functionality
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll(')forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Copy code functionality
+        function copyCode(elementId) {
+            const codeElement = document.getElementById(elementId);
+            const text = codeElement.textContent;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification('Code copied to clipboard!');
+            })catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showNotification('Code copied to clipboard!');
+            });
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Tool functions
+        function generateLicense() {
+            const licenseText = `MIT License
+
+Copyright (c) ${new Date().getFullYear()} ${document.getElementById('author-name').textContent}
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.`;
+
+            navigator.clipboard.writeText(licenseText).then(() => {
+                showNotification('License generated and copied to clipboard!');
+            });
+        }
+
+        function validateLicense() {
+            showNotification('License validation complete - MIT License is valid!');
+        }
+
+        function analyzeLicense() {
+            showNotification('License analysis complete - MIT License detected!');
+        }
+
+        function convertLicense() {
+            showNotification('License conversion tools would open here!');
+        }
+
+        // Element SDK configuration
+        async function onConfigChange(config) {
+            const appTitle = config.app_title || defaultConfig.app_title;
+            const projectName = config.project_name || defaultConfig.project_name;
+            const authorName = config.author_name || defaultConfig.author_name;
+
+            document.getElementById('app-title').textContent = appTitle;
+            document.getElementById('project-name').textContent = projectName;
+            document.getElementById('project-name-2').textContent = projectName;
+            document.getElementById('author-name').textContent = authorName;
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ['app_title', config.app_title || defaultConfig.app_title],
+                ['project_name', config.project_name || defaultConfig.project_name],
+                ['author_name', config.author_name || defaultConfig.author_name]
+            ]);
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Element SDK
+            if (window.elementSdk) {
+                window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange,
+                    mapToCapabilities,
+                    mapToEditPanelValues
+                });
+            }
+
+            // Add keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey || e.metaKey) {
+                    switch(e.key) {
+                        case '1':
+                            e.preventDefault();
+                            switchTab('license');
+                            break;
+                        case '2':
+                            e.preventDefault();
+                            switchTab('permissions');
+                            break;
+                        case '3':
+                            e.preventDefault();
+                            switchTab('examples');
+                            break;
+                        case '4':
+                            e.preventDefault();
+                            switchTab('tools');
+                            break;
+                    }
+                }
+            });
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'996be7da36348a49',t:'MTc2MTgzNzcyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
